@@ -1,0 +1,80 @@
+.github/workflows/ci.yml
+  h_05f32768e190e9 1-18
+.gitignore
+  h_05f32768e190e9 1-4
+.oxfmtrc.json
+  h_05f32768e190e9 1-6
+AGENTS.md
+  h_05f32768e190e9 1-38
+README.md
+  h_05f32768e190e9 1-23
+bun.lock
+  h_05f32768e190e9 1-582
+index.html
+  h_05f32768e190e9 1-13
+knip.json
+  h_05f32768e190e9 1-4
+package.json
+  h_05f32768e190e9 1-44
+scripts/check-assets.mjs
+  h_05f32768e190e9 1-35
+src/App.tsx
+  h_05f32768e190e9 1-157
+src/components/CraftNav.tsx
+  h_05f32768e190e9 1-172
+src/components/ExhibitCard.tsx
+  h_05f32768e190e9 1-88
+src/components/HomeReel.tsx
+  h_05f32768e190e9 1-238
+src/components/PlaygroundModal.tsx
+  h_05f32768e190e9 1-91
+src/demos/loupe-inspector/index.tsx
+  h_05f32768e190e9 1-89
+src/demos/magnetic-dock/index.tsx
+  h_05f32768e190e9 1-73
+src/demos/registry.ts
+  h_05f32768e190e9 1-89
+src/demos/spatial-vinyl/index.tsx
+  h_05f32768e190e9 1-130
+src/demos/tactile-dial/index.tsx
+  h_05f32768e190e9 1-104
+src/demos/toolbar-morph/index.tsx
+  h_05f32768e190e9 1-148
+src/index.css
+  h_05f32768e190e9 1-44
+src/lib/cn.ts
+  h_05f32768e190e9 1-6
+src/main.tsx
+  h_05f32768e190e9 1-28
+taste/rauno-craft/.gitignore
+  h_05f32768e190e9 1
+taste/rauno-craft/canvas.js
+  h_05f32768e190e9 1-627
+taste/rauno-craft/index.html
+  h_05f32768e190e9 1-267
+taste/rauno-home/.gitignore
+  h_05f32768e190e9 1
+taste/rauno-home/canvas.js
+  h_05f32768e190e9 1-627
+taste/rauno-home/index.html
+  h_05f32768e190e9 1-123
+tsconfig.app.json
+  h_05f32768e190e9 1-21
+tsconfig.json
+  h_05f32768e190e9 1-7
+tsconfig.node.json
+  h_05f32768e190e9 1-16
+vite.config.ts
+  h_05f32768e190e9 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0dc524197a187e2124467df93f10ec99ff6b5c5c",
+  "prompts": {},
+  "humans": {
+    "h_05f32768e190e9": {
+      "author": "huaiju <huaiju1210085279@gmail.com>"
+    }
+  }
+}
