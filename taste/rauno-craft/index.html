@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Taste · Minimal Interactive Craft Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+      :root {
+        --taste-ground: #fcfcfc;
+        --taste-panel: #ffffff;
+        --taste-panel-subtle: #f3f3f3;
+        --taste-panel-hover: #efefef;
+        --taste-dark-stage: #0d0d0e;
+        --taste-ink: #171717;
+        --taste-ink-soft: rgba(0, 0, 0, 0.56);
+        --taste-ink-on-dark: #ededed;
+        --taste-ink-on-dark-soft: rgba(255, 255, 255, 0.59);
+        --taste-line: #e8e8e8;
+        --taste-accent: #ffff02;
+        --taste-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --taste-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --taste-radius: 12px;
+        --taste-radius-inner: 8px;
+        --taste-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    </style>
+    <script src="./canvas.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p><strong>Feels:</strong> ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage</p>
+      <p><strong>Rules:</strong></p>
+      <ul>
+        <li>Ground #fcfcfc, card #ffffff, action strip #f3f3f3→#efefef; ink #171717 and rgba(0,0,0,.56) on light, #ededed and rgba(255,255,255,.59) on dark</li>
+        <li>Hairlines 1px solid #e8e8e8 around every exhibit card; outer radius 12px, inner media/action radius 8px (4px concentric padding)</li>
+        <li>Type stays compact: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for technical readouts</li>
+        <li>Three-column masonry gallery at desktop with 16px gaps; top navigation is a centered minimal bar with a #ffff02 active indicator</li>
+        <li>Transitions are fast and restrained: 150ms–200ms ease on background, color, opacity; interactive springs live inside the exhibit stages</li>
+      </ul>
+      <p><strong>Swaps:</strong> Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face</p>
+      <p><strong>Avoid:</strong> heavy drop shadows, saturated fills outside the #ffff02 active marker, oversized headings above 18px in chrome</p>
+      <p><small>source.png is the reference: not committed, remove it before sharing.</small></p>
+    </header>
+
+    <template id="source-ref" data-name="Source · Desktop capture (1440×900)" data-w="720">
+      <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+        :host { display: block; background: var(--taste-ground); padding: 12px; }
+        img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--taste-line); }
+        p { margin: 8px 0 0; font: 400 12px/1.4 var(--taste-mono); color: var(--taste-ink-soft); }
+      </style>
+      <img src="./source.png" alt="Desktop reference capture" />
+      <p>1440×900 desktop slice · measured light scheme #fcfcfc</p>
+    </template>
+
+    <template id="palette" data-name="Palette · Ground, hairlines and acid yellow marker" data-w="560">
+      <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+        :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); color: var(--taste-ink); }
+        .strip { display: flex; height: 52px; border-radius: 8px; overflow: hidden; border: 1px solid var(--taste-line); }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+        .chip { font-size: 12px; line-height: 1.4; }
+        .hex { font-family: var(--taste-mono); color: var(--taste-ink); }
+        .role { color: var(--taste-ink-soft); }
+      </style>
+      <div class="strip">
+        <div style="flex:44;background:#fcfcfc"></div>
+        <div style="flex:24;background:#ffffff"></div>
+        <div style="flex:12;background:#f3f3f3"></div>
+        <div style="flex:8;background:#e8e8e8"></div>
+        <div style="flex:9;background:#171717"></div>
+        <div style="flex:3;background:#ffff02"></div>
+      </div>
+      <div class="grid">
+        <div class="chip"><div class="hex">#fcfcfc</div><div class="role">Page ground</div></div>
+        <div class="chip"><div class="hex">#ffffff</div><div class="role">Card surface</div></div>
+        <div class="chip"><div class="hex">#f3f3f3</div><div class="role">Action strip</div></div>
+        <div class="chip"><div class="hex">#e8e8e8</div><div class="role">1px hairline</div></div>
+        <div class="chip"><div class="hex">#171717</div><div class="role">Primary ink</div></div>
+        <div class="chip"><div class="hex">#ffff02</div><div class="role">Active marker</div></div>
+      </div>
+    </template>
+
+    <template id="fonts" data-name="Fonts · Inter & JetBrains Mono" data-w="520">
+      <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+        :host { display: block; background: var(--taste-panel); padding: 22px; color: var(--taste-ink); border: 1px solid var(--taste-line); }
+        .row { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--taste-line); }
+        .row:last-child { border-bottom: 0; }
+        .aa { font-size: 40px; line-height: 1; font-weight: 500; }
+        .meta { font-size: 12px; color: var(--taste-ink-soft); margin-bottom: 4px; }
+        .sample { font-size: 13px; line-height: 1.6; }
+      </style>
+      <div class="row" style="font-family: var(--taste-sans)">
+        <div class="aa">Aa</div>
+        <div>
+          <div class="meta">Inter · swap for X · 400 regular / 500 medium</div>
+          <div class="sample">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789<br /><strong>500:</strong> Open Playground · Interactive Exhibit</div>
+        </div>
+      </div>
+      <div class="row" style="font-family: var(--taste-mono)">
+        <div class="aa" style="font-weight:400">01</div>
+        <div>
+          <div class="meta">JetBrains Mono · 400 regular</div>
+          <div class="sample">x: 142px · y: 088px · spring(420, 32)</div>
+        </div>
+      </div>
+    </template>
+
+    <template id="type-scale" data-name="Type scale · Compact chrome, zero loud headings" data-w="520">
+      <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+        :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); color: var(--taste-ink); }
+        .item { padding: 10px 0; border-bottom: 1px solid var(--taste-line); }
+        .item:last-child { border-bottom: 0; }
+        .spec { font: 400 11px/1.4 var(--taste-mono); color: var(--taste-ink-soft); margin-top: 2px; }
+      </style>
+      <div class="item">
+        <div style="font-size:14px;font-weight:500;line-height:1.4">Open Interactive Playground</div>
+        <div class="spec">action · 500 · 14/20 · 0em</div>
+      </div>
+      <div class="item">
+        <div style="font-size:13px;font-weight:400;line-height:2.15">Spatial Vinyl Deck</div>
+        <div class="spec">exhibit title · 400 · 13/28 · 0em</div>
+      </div>
+      <div class="item">
+        <div style="font-size:13px;font-weight:400;line-height:2.15;color:var(--taste-ink-soft)">December 2026</div>
+        <div class="spec">exhibit date · 400 · 13/28 · rgba(0,0,0,.56)</div>
+      </div>
+      <div class="item">
+        <div style="font:400 12px/1.5 var(--taste-mono);color:var(--taste-ink-soft)">SPRING 420 / 32 · 60FPS</div>
+        <div class="spec">telemetry · 400 · 12/18 · JetBrains Mono</div>
+      </div>
+    </template>
+
+    <template id="signature" data-name="Signature · Top geometric bar & concentric craft card" data-w="640">
+      <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+        :host { display: flex; flex-direction: column; align-items: center; gap: 22px; background: var(--taste-ground); padding: 24px; font-family: var(--taste-sans); }
+        .nav { display: flex; align-items: center; gap: 8px; }
+        .pill { width: 28px; height: 14px; border-radius: 2px; border: 1px solid #8f8f8f; background: transparent; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+        .pill[aria-pressed="true"] { background: var(--taste-accent); border-color: var(--taste-accent); }
+        .bar { width: 1px; height: 14px; background: #8f8f8f; opacity: 0.7; }
+        .card { width: 340px; padding: 4px; border-radius: 12px; border: 1px solid var(--taste-line); background: var(--taste-panel); display: flex; flex-direction: column; gap: 4px; }
+        .stage { position: relative; height: 180px; border-radius: 8px; background: radial-gradient(circle at 50% 45%, #232326, #0e0e10); overflow: hidden; display: grid; place-items: center; }
+        .meta { position: absolute; inset: 10px 14px auto; display: flex; justify-content: space-between; font-size: 13px; color: var(--taste-ink-on-dark); }
+        .meta span:last-child { color: var(--taste-ink-on-dark-soft); }
+        .orb { width: 58px; height: 58px; border-radius: 999px; background: linear-gradient(135deg, #fff, #999); box-shadow: 0 0 36px rgba(255,255,255,.22); transition: transform .25s var(--taste-ease); }
+        .stage:hover .orb { transform: scale(1.1); }
+        .cta { height: 36px; border: 0; border-radius: 8px; background: var(--taste-panel-subtle); color: var(--taste-ink); font: 500 14px/1 var(--taste-sans); cursor: pointer; transition: background .15s ease; }
+        .cta:hover { background: var(--taste-panel-hover); }
+        .cta:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .pill, .orb, .cta { transition: none; } }
+      </style>
+      <div class="nav">
+        <button class="pill" type="button" aria-label="Home"></button>
+        <span class="bar"></span><span class="bar"></span>
+        <button class="pill" type="button" aria-pressed="true" aria-label="Craft"></button>
+        <span class="bar"></span>
+        <button class="pill" type="button" aria-label="Notes"></button>
+      </div>
+      <div class="card">
+        <div class="stage">
+          <div class="meta"><span>Magnetic Lens</span><span>December 2026</span></div>
+          <div class="orb"></div>
+        </div>
+        <button class="cta" type="button">Open Demo</button>
+      </div>
+    </template>
+
+    <template id="application" data-name="Application · Exhibit inspector toolbar" data-w="480">
+      <!--
+Feels:  ultra-quiet museum gallery; off-white paper ground, razor-thin hairlines, acid-yellow active marker, each exhibit owns its own light or dark stage
+Rules:  - Ground #fcfcfc, card #ffffff, action strip #f3f3f3->#efefef; ink #171717 / rgba(0,0,0,.56) on light, #ededed / rgba(255,255,255,.59) on dark
+        - Hairlines 1px #e8e8e8 around every exhibit card; outer radius 12px, inner radius 8px with 4px concentric inset
+        - Compact chrome typography: exhibit title 13px/28px at 400, action label 14px at 500, tracking 0; mono 12px for telemetry
+        - Three-column masonry gallery at desktop with 16px gaps; centered minimal top nav bar with #ffff02 active indicator
+        - Transitions stay 150ms-200ms ease on chrome; spring physics live inside interactive exhibit stages
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  heavy drop shadows on chrome, saturated fills outside #ffff02 active marker, loud headings above 18px
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+        :host { display: grid; place-items: center; background: var(--taste-ground); padding: 24px; font-family: var(--taste-sans); }
+        .bar { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 12px; border: 1px solid var(--taste-line); background: var(--taste-panel); }
+        .btn { height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/1 var(--taste-sans); cursor: pointer; transition: background .15s ease, color .15s ease; }
+        .btn:hover { background: var(--taste-panel-subtle); color: var(--taste-ink); }
+        .btn[data-active="true"] { background: var(--taste-panel-subtle); color: var(--taste-ink); }
+        .btn:focus-visible { outline: 2px solid #171717; outline-offset: 1px; }
+        .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--taste-accent); border: 1px solid rgba(0,0,0,.25); margin-right: 4px; display: inline-block; }
+        @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+      </style>
+      <div class="bar">
+        <button class="btn" type="button" data-active="true"><span class="dot"></span>All (5)</button>
+        <button class="btn" type="button">Interaction</button>
+        <button class="btn" type="button">Motion</button>
+        <button class="btn" type="button">Visual</button>
+      </div>
+    </template>
+  </body>
+</html>

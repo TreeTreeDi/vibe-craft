@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Taste · Horizontal Editorial Exhibition Reel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+Feels:  physical exhibition room; light cement #ededed floor, giant white poster boards sliding horizontally, acid-yellow geometric circle behind staggered Swiss type
+Rules:  - Ground #ededed, poster board #ffffff, ink #000000 and #171717, muted caption #6f6f6f, focal circle #ffff02
+        - Editorial display copy at 75px-85px weight 400 with alternating left indents; small 14px #6f6f6f label above each board
+        - Top vernier scrollbar centered with 1px #8f8f8f vertical ticks and a single framed viewport rectangle
+        - Horizontal rail centers the active board at ~72% viewport width so the next board peeks in from the right edge
+        - Vertical wheel maps to horizontal rail motion; keyboard left/right jumps cleanly without sluggish animation
+Swaps:  Inter (400/500) replaces proprietary X (dd.woff2); JetBrains Mono (400) matches measured mono face
+Avoid:  multi-column clutter on the landing reel, drop shadows on poster boards, saturated gradients
+source.png is the reference: not committed, remove it before sharing.
+-->
+    <style>
+      :root {
+        --taste-ground: #ededed;
+        --taste-board: #ffffff;
+        --taste-ink: #000000;
+        --taste-ink-soft: #6f6f6f;
+        --taste-line: #8f8f8f;
+        --taste-accent: #ffff02;
+        --taste-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --taste-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --taste-radius: 12px;
+        --taste-ease: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+    </style>
+    <script src="./canvas.js" defer></script>
+  </head>
+  <body>
+    <template id="source-ref" data-name="Source · Homepage desktop capture (1440×900)" data-w="720">
+      <style>
+        :host { display: block; background: var(--taste-ground); padding: 12px; }
+        img { display: block; width: 100%; height: auto; border: 1px solid #d4d4d4; }
+        p { margin: 8px 0 0; font: 400 12px/1.4 var(--taste-mono); color: var(--taste-ink-soft); }
+      </style>
+      <img src="./source.png" alt="Homepage reference capture" />
+      <p>1440×900 desktop slice · horizontal exhibition reel on #ededed</p>
+    </template>
+
+    <template id="palette" data-name="Palette · Cement ground, white board and acid yellow" data-w="520">
+      <style>
+        :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); color: var(--taste-ink); }
+        .strip { display: flex; height: 52px; border: 1px solid #d4d4d4; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; font-size: 12px; }
+        .hex { font-family: var(--taste-mono); }
+        .role { color: var(--taste-ink-soft); }
+      </style>
+      <div class="strip">
+        <div style="flex:36;background:#ededed"></div>
+        <div style="flex:38;background:#ffffff"></div>
+        <div style="flex:18;background:#ffff02"></div>
+        <div style="flex:8;background:#000000"></div>
+      </div>
+      <div class="grid">
+        <div><div class="hex">#ededed</div><div class="role">Hall ground</div></div>
+        <div><div class="hex">#ffffff</div><div class="role">Poster board</div></div>
+        <div><div class="hex">#ffff02</div><div class="role">Hero disc</div></div>
+        <div><div class="hex">#000000</div><div class="role">Display ink</div></div>
+      </div>
+    </template>
+
+    <template id="fonts" data-name="Fonts · Inter 400 display & JetBrains Mono" data-w="480">
+      <style>
+        :host { display: block; background: var(--taste-board); padding: 20px; font-family: var(--taste-sans); color: var(--taste-ink); }
+        .aa { font-size: 48px; font-weight: 400; line-height: 1; }
+        .meta { margin-top: 8px; font-size: 12px; color: var(--taste-ink-soft); }
+      </style>
+      <div class="aa">Aa 85px</div>
+      <div class="meta">Inter 400 (swap for X) · unbolded large display typography</div>
+    </template>
+
+    <template id="type-scale" data-name="Type scale · Giant 85px statement & 14px board label" data-w="520">
+      <style>
+        :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); color: var(--taste-ink); }
+        .big { font-size: 42px; line-height: 1.08; font-weight: 400; letter-spacing: -0.02em; }
+        .lbl { margin-top: 14px; font-size: 14px; color: var(--taste-ink-soft); }
+        .spec { font: 400 11px/1.4 var(--taste-mono); color: var(--taste-ink-soft); }
+      </style>
+      <div class="big">Vibe Craft Lab</div>
+      <div class="spec">display · 400 · 85px (shown 0.5×)</div>
+      <div class="lbl">Optical Loupe</div>
+      <div class="spec">board caption · 400 · 14px · #6f6f6f</div>
+    </template>
+
+    <template id="signature" data-name="Signature · Vernier scrollbar & acid-yellow statement board" data-w="640">
+      <style>
+        :host { display: flex; flex-direction: column; align-items: center; gap: 18px; background: var(--taste-ground); padding: 24px; font-family: var(--taste-sans); }
+        .ticks { display: flex; align-items: center; gap: 6px; }
+        .box { width: 22px; height: 12px; border: 1px solid #8f8f8f; }
+        .t { width: 1px; height: 12px; background: #8f8f8f; }
+        .board { position: relative; width: 460px; height: 260px; background: #fff; overflow: hidden; padding: 24px 28px; box-sizing: border-box; }
+        .disc { position: absolute; right: 16px; top: 10px; width: 240px; height: 240px; border-radius: 999px; background: #ffff02; }
+        .copy { position: relative; z-index: 1; font-size: 32px; line-height: 1.15; font-weight: 400; color: #000; }
+        .indent { padding-left: 28px; }
+      </style>
+      <div class="ticks"><span class="box"></span><span class="t"></span><span class="t"></span><span class="t"></span><span class="t"></span><span class="t"></span></div>
+      <div class="board">
+        <div class="disc"></div>
+        <div class="copy"><div>Vibe Craft</div><div class="indent">is a frontend</div><div>interaction lab</div></div>
+      </div>
+    </template>
+
+    <template id="application" data-name="Application · Peeking exhibit board header" data-w="420">
+      <style>
+        :host { display: block; background: var(--taste-ground); padding: 20px; font-family: var(--taste-sans); }
+        .cap { font-size: 14px; color: #6f6f6f; margin-bottom: 8px; }
+        .card { height: 140px; background: #fff; border: 1px solid #e5e5e5; display: grid; place-items: center; font-size: 13px; color: #171717; }
+      </style>
+      <div class="cap">Spatial Vinyl Deck</div>
+      <div class="card">Live Exhibit Stage</div>
+    </template>
+  </body>
+</html>
