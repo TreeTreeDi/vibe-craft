@@ -1,0 +1,24 @@
+AGENTS.md
+  h_05f32768e190e9 27-31
+public/styles/catalog.json
+  h_05f32768e190e9 1-129
+src/App.tsx
+  h_05f32768e190e9 8-9,14-20,22,25,76-85,91-98,100-101,111-113,152,155-157,160,164,185-196
+src/components/CraftNav.tsx
+  h_05f32768e190e9 4,6,11,21-27,36-38,57-59,93,142,182-221
+src/components/StylesGallery.tsx
+  h_05f32768e190e9 1-256
+src/styles/catalog.ts
+  h_05f32768e190e9 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a2cadc22e5d233c08f9bd9febcf47cf510f768ff",
+  "prompts": {},
+  "humans": {
+    "h_05f32768e190e9": {
+      "author": "huaiju <huaiju1210085279@gmail.com>"
+    }
+  }
+}
