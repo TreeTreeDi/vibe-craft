@@ -1,0 +1,28 @@
+src/App.tsx
+  h_05f32768e190e9 8-9,14-21,23,26,77-86,93-94,104-106,145,148-150,153,157,178-189
+src/components/CraftNav.tsx
+  h_05f32768e190e9 4,6,11,21-27,36-38,57-59,93,142,182-221
+src/styles-prototype/PrototypeSwitcher.tsx
+  h_05f32768e190e9 1-95
+src/styles-prototype/StylesPrototypeView.tsx
+  h_05f32768e190e9 1-64
+src/styles-prototype/VariantASpecimenGrid.tsx
+  h_05f32768e190e9 1-246
+src/styles-prototype/VariantBEditorialIndex.tsx
+  h_05f32768e190e9 1-200
+src/styles-prototype/VariantCCompareDeck.tsx
+  h_05f32768e190e9 1-228
+src/styles-prototype/data.ts
+  h_05f32768e190e9 1-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "483fd78038034b6397a0a8e10cbe82b6173dccc0",
+  "prompts": {},
+  "humans": {
+    "h_05f32768e190e9": {
+      "author": "huaiju <huaiju1210085279@gmail.com>"
+    }
+  }
+}
