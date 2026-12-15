@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '../lib/cn'
 import type { CraftCategory } from '../demos/registry'
+import type { StyleCategory } from '../styles/catalog'
 
-export type AppView = 'reel' | 'craft'
+export type AppView = 'reel' | 'craft' | 'styles'
 
 const VIEW_ITEMS: { id: AppView; label: string }[] = [
   { id: 'reel', label: 'Reel' },
   { id: 'craft', label: 'Craft' },
+  { id: 'styles', label: 'Styles' },
 ]
 
 const CATEGORY_ITEMS: { id: CraftCategory; label: string }[] = [
@@ -14,6 +16,13 @@ const CATEGORY_ITEMS: { id: CraftCategory; label: string }[] = [
   { id: 'interaction', label: 'Interaction' },
   { id: 'motion', label: 'Motion' },
   { id: 'visual', label: 'Visual' },
+]
+
+const STYLE_CATEGORY_ITEMS: { id: StyleCategory; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'editorial', label: 'Editorial' },
+  { id: 'technical', label: 'Technical' },
+  { id: '3d', label: '3D' },
 ]
 
 const CALM_EASE = [0.22, 1, 0.36, 1] as const
@@ -24,6 +33,9 @@ interface CraftNavProps {
   activeCategory: CraftCategory
   onCategoryChange: (category: CraftCategory) => void
   counts: Record<CraftCategory, number>
+  activeStyleCategory: StyleCategory
+  onStyleCategoryChange: (category: StyleCategory) => void
+  styleCounts: Record<StyleCategory, number>
   reelIndex: number
   reelTotal: number
   onSelectReelBoard: (index: number) => void
@@ -42,6 +54,9 @@ export function CraftNav({
   activeCategory,
   onCategoryChange,
   counts,
+  activeStyleCategory,
+  onStyleCategoryChange,
+  styleCounts,
   reelIndex,
   reelTotal,
   onSelectReelBoard,
@@ -75,7 +90,7 @@ export function CraftNav({
                 <span className="relative z-10">{item.label}</span>
               </button>
 
-              {idx === 0 && (
+              {idx < VIEW_ITEMS.length - 1 && (
                 <div className="flex items-center gap-[5px]" aria-hidden="true">
                   <span className="h-[14px] w-[1px] bg-[#8f8f8f]/55" />
                   <span className="h-[14px] w-[1px] bg-[#8f8f8f]/35" />
@@ -124,7 +139,7 @@ export function CraftNav({
                 )
               })}
             </motion.div>
-          ) : (
+          ) : view === 'craft' ? (
             <motion.nav
               key="craft-categories"
               aria-label="Craft category filter"
@@ -154,6 +169,46 @@ export function CraftNav({
                       {isSelected && (
                         <motion.span
                           layoutId="craft-category-pill"
+                          transition={{ type: 'spring', duration: 0.36, bounce: 0.06 }}
+                          className="absolute inset-0 rounded-[5px] bg-[#171717]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </motion.nav>
+          ) : (
+            <motion.nav
+              key="style-categories"
+              aria-label="Style category filter"
+              initial={{ opacity: 0, y: 3, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -3, scale: 0.98 }}
+              transition={{ duration: 0.26, ease: CALM_EASE }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <div className="flex items-center gap-1 rounded-[8px] border border-[#e8e8e8] bg-white/90 p-1">
+                {STYLE_CATEGORY_ITEMS.map((item) => {
+                  const isSelected = activeStyleCategory === item.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onStyleCategoryChange(item.id)}
+                      title={`${item.label} (${styleCounts[item.id]})`}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        'relative flex h-[24px] cursor-pointer items-center justify-center rounded-[5px] px-2.5 text-[11px] font-medium transition-[color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]',
+                        isSelected
+                          ? 'text-[#ededed]'
+                          : 'text-[#171717]/60 [@media(hover:hover)]:hover:text-[#171717]'
+                      )}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="style-category-pill"
                           transition={{ type: 'spring', duration: 0.36, bounce: 0.06 }}
                           className="absolute inset-0 rounded-[5px] bg-[#171717]"
                         />

@@ -5,14 +5,24 @@ import { CraftNav, type AppView } from './components/CraftNav'
 import { ExhibitCard } from './components/ExhibitCard'
 import { HomeReel } from './components/HomeReel'
 import { PlaygroundModal } from './components/PlaygroundModal'
+import { StylesGallery } from './components/StylesGallery'
+import { DESIGN_STYLES, type StyleCategory } from './styles/catalog'
 import { cn } from './lib/cn'
 
 const CALM_EASE = [0.22, 1, 0.36, 1] as const
 
+function readInitialView(): AppView {
+  if (typeof window === 'undefined') return 'reel'
+  const viewParam = new URLSearchParams(window.location.search).get('view')
+  if (viewParam === 'styles' || viewParam === 'craft') return viewParam
+  return 'reel'
+}
+
 export default function App() {
-  const [view, setView] = useState<AppView>('reel')
+  const [view, setView] = useState<AppView>(readInitialView)
   const [craftVisited, setCraftVisited] = useState(false)
   const [category, setCategory] = useState<CraftCategory>('all')
+  const [styleCategory, setStyleCategory] = useState<StyleCategory>('all')
   const [selected, setSelected] = useState<CraftDemo | null>(null)
   const [reelIndex, setReelIndex] = useState(0)
   const [reelJump, setReelJump] = useState<{ index: number; seq: number } | null>(null)
@@ -63,12 +73,32 @@ export default function App() {
     []
   )
 
+  const styleCounts = useMemo<Record<StyleCategory, number>>(
+    () => ({
+      all: DESIGN_STYLES.length,
+      editorial: DESIGN_STYLES.filter((s) => s.category === 'editorial').length,
+      technical: DESIGN_STYLES.filter((s) => s.category === 'technical').length,
+      '3d': DESIGN_STYLES.filter((s) => s.category === '3d').length,
+    }),
+    []
+  )
+
   const visibleDemos = useMemo(
     () => (category === 'all' ? CRAFT_DEMOS : CRAFT_DEMOS.filter((d) => d.category === category)),
     [category]
   )
 
+  const visibleStyles = useMemo(
+    () =>
+      styleCategory === 'all'
+        ? DESIGN_STYLES
+        : DESIGN_STYLES.filter((s) => s.category === styleCategory),
+    [styleCategory]
+  )
+
   const isReel = view === 'reel'
+  const isCraft = view === 'craft'
+  const isStyles = view === 'styles'
 
   return (
     <div className="relative min-h-screen text-[#171717]">
@@ -78,6 +108,9 @@ export default function App() {
         activeCategory={category}
         onCategoryChange={setCategory}
         counts={counts}
+        activeStyleCategory={styleCategory}
+        onStyleCategoryChange={setStyleCategory}
+        styleCounts={styleCounts}
         reelIndex={reelIndex}
         reelTotal={reelTotal}
         onSelectReelBoard={handleSelectReelBoard}
@@ -116,19 +149,19 @@ export default function App() {
         {/* Craft layer — lazily mounted on first visit, then kept warm */}
         {craftVisited && (
           <motion.div
-            aria-hidden={isReel}
+            aria-hidden={!isCraft}
             initial={{ opacity: 0, y: 10, scale: 0.992 }}
             animate={{
-              opacity: isReel ? 0 : 1,
-              y: isReel ? 8 : 0,
-              scale: isReel ? 0.992 : 1,
+              opacity: isCraft ? 1 : 0,
+              y: isCraft ? 0 : 8,
+              scale: isCraft ? 1 : 0.992,
             }}
             transition={{
-              duration: isReel ? 0.22 : 0.3,
+              duration: isCraft ? 0.3 : 0.22,
               ease: CALM_EASE,
             }}
             className={cn(
-              !isReel
+              isCraft
                 ? 'relative z-10'
                 : 'pointer-events-none absolute inset-x-0 top-0 z-0 max-h-[calc(100vh-104px)] overflow-hidden'
             )}
@@ -147,6 +180,18 @@ export default function App() {
                 {CRAFT_DEMOS.length} exhibits · Bun + Vite + Tailwind v4 + Motion
               </span>
             </footer>
+          </motion.div>
+        )}
+
+        {/* Styles Gallery layer */}
+        {isStyles && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.26, ease: CALM_EASE }}
+            className="relative z-10"
+          >
+            <StylesGallery styles={visibleStyles} />
           </motion.div>
         )}
       </div>

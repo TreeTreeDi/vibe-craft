@@ -1,0 +1,129 @@
+[
+  {
+    "id": "sea-salt-editorial",
+    "number": "01",
+    "name": "海盐杂志编辑插画",
+    "englishName": "Sea-Salt Editorial",
+    "category": "editorial",
+    "tagline": "暖棉纸底色 × 单一海盐深青强调",
+    "intro": "模仿独立纸质杂志的克制编辑插画风格：用微纹理暖纸白做大面积留白，只以海盐深青作为唯一视觉焦点。适合深度技术博客、架构原理图与需要「只看图就能懂逻辑」的概念表达。",
+    "bestFor": "博客主视觉 · 架构概念图 · 信息图",
+    "palette": [
+      { "hex": "#F7F5F0", "role": "暖棉纸底" },
+      { "hex": "#2B6B68", "role": "海盐深青" },
+      { "hex": "#E3EFEA", "role": "淡薄荷雾" },
+      { "hex": "#3A3A38", "role": "暖炭墨字" }
+    ],
+    "principles": [
+      "一图一意，删减 70% 冗余文字，仅留极简短词标签",
+      "45% 以上纸面留白，禁用嵌套卡片与 PPT 模板外框",
+      "中性暖灰打底 + 单一强调色 #2B6B68，保持杂志印刷感"
+    ],
+    "promptRecipe": "Editorial magazine diagram illustration, 16:9 widescreen, warm off-white cotton paper background (#F7F5F0) with subtle paper grain, neutral warm charcoal ink (#3A3A38) and a single accent color deep sea-salt teal (#2B6B68) with pale mint mist (#E3EFEA). Minimalist flat vector-editorial aesthetic, 45%+ whitespace, zero outer card borders, crisp Chinese sans-serif labels only.",
+    "specimens": [
+      { "label": "杂志封面", "src": "./assets/styles/sea-salt-editorial.jpg" },
+      { "label": "约束倒金字塔", "src": "./assets/styles/sea-salt-pyramid.jpg" },
+      { "label": "双反馈闭环", "src": "./assets/styles/sea-salt-loop.jpg" }
+    ]
+  },
+  {
+    "id": "architectural-blueprint",
+    "number": "02",
+    "name": "建筑工程蓝图",
+    "englishName": "Architectural Blueprint",
+    "category": "technical",
+    "tagline": "普鲁士深蓝底 × 精密等距线稿",
+    "intro": "以建筑制图与工程蓝图为灵感，在深普鲁士蓝网格上用等宽白线与局部暖琥珀高亮描绘系统结构。理性、硬核、自带精密仪器质感，适合底层基础设施、编译管线与系统工程文章。",
+    "bestFor": "系统架构 · 基础设施 · 硬件/底层工具",
+    "palette": [
+      { "hex": "#0F2744", "role": "普鲁士蓝" },
+      { "hex": "#1B3B63", "role": "网格深蓝" },
+      { "hex": "#F2F6FA", "role": "制图白线" },
+      { "hex": "#E5A952", "role": "工程琥珀" }
+    ],
+    "principles": [
+      "严格保持 1px 细线与等距/正交对齐，杜绝手绘涂抹感",
+      "深蓝底配高对比白线，琥珀色仅点亮关键数据流节点",
+      "可加入极小等宽坐标刻度增强工程制图真实感"
+    ],
+    "promptRecipe": "Precision architectural technical blueprint illustration, 16:9, deep Prussian blue drafting grid background (#0F2744), crisp fine white technical drafting lines (#F2F6FA), subtle geometric measurement ticks, minimal warm amber accent (#E5A952) highlighting the focal core, clean isometric engineering elegance.",
+    "specimens": [
+      { "label": "蓝图主视觉", "src": "./assets/styles/architectural-blueprint.jpg" }
+    ]
+  },
+  {
+    "id": "swiss-grid",
+    "number": "03",
+    "name": "瑞士国际平面网格",
+    "englishName": "Swiss International Grid",
+    "category": "editorial",
+    "tagline": "包豪斯几何构成 × 强烈朱红视觉锚点",
+    "intro": "源自 1950 年代瑞士国际主义平面设计：依靠严格的模数网格、大胆的几何色块与黑白灰高对比建立秩序。辨识度极强，适合方法论宣言、设计原则海报与强观点的思考文章。",
+    "bestFor": "方法论宣言 · 设计体系 · 观点长文",
+    "palette": [
+      { "hex": "#F4F3EF", "role": "印刷灰白" },
+      { "hex": "#141414", "role": "纯黑墨块" },
+      { "hex": "#D93829", "role": "瑞士朱红" },
+      { "hex": "#C8C5BC", "role": "结构灰线" }
+    ],
+    "principles": [
+      "非对称构图 + 显性网格秩序，让比例本身讲故事",
+      "黑白占比超过 85%，朱红色块只做单一视觉爆点",
+      "纯几何形态（圆、方、斜线），零渐变零阴影"
+    ],
+    "promptRecipe": "Swiss International Typographic Style poster art, 16:9, warm off-white archival paper (#F4F3EF), bold matte black geometric primitives (#141414), crisp grid alignment, single Bauhaus vermilion red accent (#D93829), ultra-clean flat modernist composition, generous negative space, zero gradients.",
+    "specimens": [
+      { "label": "平面网格主图", "src": "./assets/styles/swiss-grid.jpg" }
+    ]
+  },
+  {
+    "id": "japanese-inkwash",
+    "number": "04",
+    "name": "日系水彩淡墨",
+    "englishName": "Japanese Ink & Wash",
+    "category": "editorial",
+    "tagline": "宣纸留白 × 浅靛蓝与松烟水晕",
+    "intro": "融合东方水墨留白与日系透明水彩的温和呼吸感：边缘带轻微水渍晕染与自然笔触，整体安静松弛。适合随笔、复盘反思、生活记录以及需要柔化技术冷硬感的叙事型文章。",
+    "bestFor": "个人随笔 · 年度复盘 · 叙事散文",
+    "palette": [
+      { "hex": "#FAF8F3", "role": "和纸米白" },
+      { "hex": "#4B6B7C", "role": "浅靛水彩" },
+      { "hex": "#8A9A8B", "role": "松雾灰绿" },
+      { "hex": "#2F3337", "role": "淡松烟墨" }
+    ],
+    "principles": [
+      "保留 50% 以上自然纸面留白，意境优先于细节堆砌",
+      "低饱和水彩晕染，边缘柔和、避免锐利数码感",
+      "画面只放 1–2 个象征意象（如礁石、小舟、纸鹤）"
+    ],
+    "promptRecipe": "Minimalist Japanese watercolor and sumi-e ink wash editorial illustration, 16:9, handmade washi paper background (#FAF8F3), gentle muted indigo (#4B6B7C) and sage mist (#8A9A8B) washes with delicate charcoal ink strokes (#2F3337), serene poetic negative space, soft organic pigment edges.",
+    "specimens": [
+      { "label": "淡墨水彩主图", "src": "./assets/styles/japanese-inkwash.jpg" }
+    ]
+  },
+  {
+    "id": "matte-clay-3d",
+    "number": "05",
+    "name": "哑光 3D 黏土微缩",
+    "englishName": "Matte Clay 3D",
+    "category": "3d",
+    "tagline": "柔和天光漫反射 × 温润陶瓷哑光材质",
+    "intro": "采用低饱和哑光黏土与磨砂陶瓷材质，搭配均匀柔和的棚拍漫反射天光，把抽象概念做成可触摸的微缩积木装置。亲和力强且不显廉价，适合产品发布、工具介绍与交互动效展示。",
+    "bestFor": "产品发布 · 工具介绍 · 交互概念",
+    "palette": [
+      { "hex": "#EFECE6", "role": "柔光棚底" },
+      { "hex": "#D8CFC2", "role": "暖陶黏土" },
+      { "hex": "#5D8A82", "role": "雾青积木" },
+      { "hex": "#C97B63", "role": "赤陶点缀" }
+    ],
+    "principles": [
+      "严格哑光微粗糙质感，禁用高光塑料感与刺眼霓虹光",
+      "柔和环境光闭塞阴影（AO），倒角圆润有手作温度",
+      "单一中心微缩装置，周围保持干净柔光背景"
+    ],
+    "promptRecipe": "Minimalist matte clay 3D isometric diorama, 16:9, soft studio daylight with gentle ambient occlusion shadows, warm ceramic off-white backdrop (#EFECE6), tactile matte terracotta (#C97B63), muted sage-teal (#5D8A82) and warm stone clay blocks (#D8CFC2), rounded bevels, calm architectural toy aesthetic, zero glossy plastic.",
+    "specimens": [
+      { "label": "哑光 3D 主图", "src": "./assets/styles/matte-clay-3d.jpg" }
+    ]
+  }
+]

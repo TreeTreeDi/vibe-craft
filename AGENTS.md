@@ -24,6 +24,11 @@ Before building or changing UI, read the extracted taste canvases in `taste/raun
 2. Register exactly one entry in `src/demos/registry.ts` conforming to `CraftDemo`.
 3. Never hardcode demo cards or routes in `App.tsx` — Reel, Craft Grid, category filters, and Playground Modal all derive from `CRAFT_DEMOS`.
 
+## Adding a New Visual Style (Style Specimen & Agent Dictionary)
+1. Save compressed specimen image(s) (≤ 250 KB each) under `public/assets/styles/<id>*.jpg`.
+2. Add one entry to `public/styles/catalog.json` (`id`, `name`, `intro`, `palette`, `principles`, `promptRecipe`, `specimens`).
+3. Both the `Styles` gallery (`src/components/StylesGallery.tsx`) and external Agents read `public/styles/catalog.json` as the Single Source of Truth.
+
 ## Rule Enforcement Table
 
 | Rule | Enforced By |
