@@ -175,7 +175,17 @@ export default function App() {
             </main>
 
             <footer className="mx-auto flex max-w-[1440px] items-center justify-between border-t border-[#e8e8e8] px-6 py-5 text-[12px] text-black/50">
-              <span>Vibe Craft · Interactive UI Lab</span>
+              <span>
+                Vibe Craft · Interactive UI Lab ·{' '}
+                <a
+                  href="https://knowmyname.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#171717]"
+                >
+                  Blog ↗
+                </a>
+              </span>
               <span className="font-mono text-[11px]">
                 {CRAFT_DEMOS.length} exhibits · Bun + Vite + Tailwind v4 + Motion
               </span>

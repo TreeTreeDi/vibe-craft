@@ -63,6 +63,17 @@ export function CraftNav({
 }: CraftNavProps) {
   return (
     <header className="relative z-20 flex flex-col items-center pt-6 pb-3">
+      {/* Subtle cross-link back to personal blog */}
+      <a
+        href="https://knowmyname.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute right-4 top-6 hidden items-center gap-1 text-[11px] font-medium text-[#171717]/50 transition-colors duration-200 hover:text-[#171717] sm:inline-flex sm:right-6"
+      >
+        <span>Blog</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
       {/* Primary view switcher — anchored center */}
       <nav aria-label="Primary view" className="flex items-center gap-2">
         {VIEW_ITEMS.map((item, idx) => {

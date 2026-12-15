@@ -119,7 +119,17 @@ export function StylesGallery({ styles }: StylesGalleryProps) {
       </main>
 
       <footer className="mx-auto flex max-w-[1440px] items-center justify-between border-t border-[#e8e8e8] px-6 py-5 text-[12px] text-black/50">
-        <span>Vibe Craft · Style Specimen &amp; Agent Dictionary</span>
+        <span>
+          Vibe Craft · Style Specimen &amp; Agent Dictionary ·{' '}
+          <a
+            href="https://knowmyname.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#171717]"
+          >
+            Blog ↗
+          </a>
+        </span>
         <span className="font-mono text-[11px]">
           {styles.length} styles · public/styles/catalog.json
         </span>
